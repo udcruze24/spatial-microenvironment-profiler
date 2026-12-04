@@ -7,26 +7,45 @@ qc:
   min_genes: 30
   max_pct_mt: 25.0
   min_cells: 3
+  qc_mode: "fixed"
+  mad_k: 3.0
   target_sum: 5000.0
+  normalization_mode: "log1p"
   n_top_genes: 50
   hvg_flavor: "seurat_v3"
+  estimate_ambient: true
 
 morphology:
   patch_size: 64
   backbone: "resnet18"
   pretrained: false
+  stain_normalization: "macenko"
+  extract_nuclear_morphometry: true
   batch_size: 32
   num_workers: 0
   pca_components: 8
   alpha_morphology: 0.35
+  fusion_mode: "linear"
 
 deconvolution:
-  method: "rctd"
+  method: "both"
   doublet_mode: "full"
   umi_min: 50
   cell_min_instance: 5
   max_cores: 2
   r_script_path: "scripts/r_workers/run_rctd_cside.R"
+  run_cside: true
+  cside_cell_type_threshold: 0.10
+  cside_fdr: 0.10
+  destvi_condscvi_epochs: 3
+  destvi_epochs: 5
+
+proteomics:
+  cofactor: 5.0
+  clip_z_min: -3.0
+  clip_z_max: 5.0
+  cn_k_neighbors: 6
+  n_neighborhoods: 4
 
 spatial_statistics:
   coord_type: "generic"
@@ -39,4 +58,3 @@ spatial_statistics:
     n_neighbors: 15
     fdr_threshold: 0.10
     min_gene_threshold: 5
-

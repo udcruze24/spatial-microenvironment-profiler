@@ -74,3 +74,49 @@ def test_fuse_multimodal_graph(synthetic_visium_adata: ad.AnnData):
     assert fused_adata.obsm["X_fused"].shape == (30, 18)
     assert "connectivities" in fused_adata.obsp
     assert "X_umap" in fused_adata.obsm
+
+
+def test_macenko_morphometry_vit_and_ablation(synthetic_visium_adata: ad.AnnData):
+    """Verify Macenko normalization, nuclear morphometry, ViT encoder, gated fusion, and ablation."""
+    from spatial_profiler.morphology_cv import (
+        ablate_morphology_weights,
+        extract_morphometry_table,
+        extract_nuclear_morphometry,
+        macenko_stain_normalize,
+    )
+
+    # Create a synthetic purple-pink H&E-like patch with dark nuclear blobs on pink stroma
+    rng = np.random.default_rng(11)
+    tile = np.full((128, 128, 3), [225, 180, 205], dtype=np.uint8)
+    tile[20:40, 20:40] = [65, 45, 110]
+    tile[70:92, 65:88] = [55, 40, 105]
+    tile += rng.integers(0, 8, size=tile.shape, dtype=np.uint8)
+
+    norm_tile = macenko_stain_normalize(tile)
+    assert norm_tile.shape == tile.shape
+    assert norm_tile.dtype == np.uint8
+
+    morph_metrics = extract_nuclear_morphometry(tile)
+    assert morph_metrics["nuclei_count"] >= 2.0
+    assert morph_metrics["mean_nuclear_area_px"] > 50.0
+
+    vit = MorphologyEncoder(backbone="vit_base_patch16_224", pretrained=False)
+    vit_out = vit(torch.randn(2, 3, 64, 64))
+    assert vit_out.shape == (2, 768)
+
+    adata = synthetic_visium_adata[:30].copy()
+    np.random.seed(42)
+    adata.obsm["X_pca"] = np.random.randn(30, 10).astype(np.float32)
+    adata.obsm["X_morphology_pca"] = np.random.randn(30, 8).astype(np.float32)
+    extract_morphometry_table(adata, image=tile, patch_size=32)
+    assert "X_morphometry" in adata.obsm
+
+    fused = fuse_multimodal_graph(
+        adata, alpha_morphology=0.35, n_neighbors=5, fusion_mode="gated", include_morphometry=True
+    )
+    assert fused.obsm["X_fused"].shape == (30, 23)
+    assert "morphology_gate_weight" in fused.obs
+
+    ablation_df = ablate_morphology_weights(adata, alphas=(0.0, 0.35, 1.0), n_neighbors=5)
+    assert len(ablation_df) == 3
+    assert "spatial_continuity" in ablation_df.columns

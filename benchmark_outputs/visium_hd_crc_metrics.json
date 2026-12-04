@@ -1,0 +1,165 @@
+{
+  "dataset": "10x Genomics Visium HD Human CRC (data/input)",
+  "histology_source": "Visium_HD_Human_Colon_Cancer_tissue_image.btf",
+  "histology_roi_shape": [
+    3823,
+    3805,
+    3
+  ],
+  "nuclear_morphometry_means": {
+    "nuclei_count": 37.149,
+    "mean_nuclear_area_px": 109.251,
+    "nuclear_area_cv": 1.491,
+    "mean_eccentricity": 0.83,
+    "eosin_stroma_fraction": 0.401
+  },
+  "resolution_comparison": {
+    "8um": {
+      "n_spots": 14641.0,
+      "n_genes": 88.0,
+      "median_umis_per_spot": 31.0,
+      "median_genes_per_spot": 10.0,
+      "median_pct_mt": 19.4444,
+      "zero_fraction": 0.8869
+    },
+    "16um": {
+      "n_spots": 3721.0,
+      "n_genes": 88.0,
+      "median_umis_per_spot": 134.0,
+      "median_genes_per_spot": 18.0,
+      "median_pct_mt": 17.2414,
+      "zero_fraction": 0.7952
+    }
+  },
+  "qc_provenance": {
+    "initial_spots": 3721,
+    "retained_spots": 1822,
+    "initial_genes": 88,
+    "retained_genes": 72,
+    "hvg_count": 70,
+    "target_sum": 10000.0,
+    "max_pct_mt": 25.0,
+    "qc_mode": "adaptive_mad",
+    "normalization_mode": "pearson_residuals",
+    "has_counts_layer": true
+  },
+  "probe_set_summary": {
+    "total_probes": 54580,
+    "included_probes": 53504,
+    "excluded_probes": 1076,
+    "matched_panel_genes": 80
+  },
+  "morphology_ablation": {
+    "rna_only_silhouette": 0.1301,
+    "fused_035_silhouette": 0.1098,
+    "rna_only_spatial_continuity": 0.2176,
+    "fused_035_spatial_continuity": 0.3487,
+    "rna_only_ari_vs_lineage": 0.2466,
+    "fused_035_ari_vs_lineage": 0.1806
+  },
+  "deconvolution_concordance": {
+    "n_shared_cell_types": 7,
+    "mean_pearson_r": 0.5443,
+    "mean_spearman_rho": 0.453,
+    "mean_js_distance": 0.41,
+    "mean_aitchison_distance": 8.7571,
+    "per_cell_type": {
+      "B_Plasma": {
+        "pearson_r": 0.9641,
+        "spearman_rho": 0.7545
+      },
+      "CAF_Stroma": {
+        "pearson_r": 0.7166,
+        "spearman_rho": 0.7266
+      },
+      "Endothelial": {
+        "pearson_r": 0.7081,
+        "spearman_rho": 0.5922
+      },
+      "Goblet_Mucosal": {
+        "pearson_r": 0.207,
+        "spearman_rho": 0.175
+      },
+      "Myeloid_TAM": {
+        "pearson_r": 0.6749,
+        "spearman_rho": 0.3234
+      },
+      "T_NK_Lymphoid": {
+        "pearson_r": 0.1758,
+        "spearman_rho": 0.2245
+      },
+      "Tumor_Epithelial": {
+        "pearson_r": 0.3634,
+        "spearman_rho": 0.3751
+      }
+    }
+  },
+  "mean_spot_shannon_entropy": 0.5248,
+  "top_10_moran_genes": {
+    "SPP1": 0.324,
+    "IGHG1": 0.3095,
+    "POSTN": 0.3024,
+    "VIM": 0.3018,
+    "TAGLN": 0.2869,
+    "COL1A2": 0.2826,
+    "COL3A1": 0.2801,
+    "IGHA1": 0.2771,
+    "LYZ": 0.2556,
+    "ACTA2": 0.2228
+  },
+  "mean_top10_moran_i": 0.2843,
+  "bivariate_moran_epcam_vs_nuclei_count": 0.0,
+  "bivariate_moran_col1a1_vs_eosin_stroma": 0.0009,
+  "n_significant_ligrec_pairs": 30,
+  "top_ligrec_interactions": [
+    {
+      "source": "Endothelial",
+      "target": "Endothelial",
+      "ligand": "TGFB1",
+      "receptor": "TGFBR2",
+      "z_score": 7.8444,
+      "padj": 6.9e-11
+    },
+    {
+      "source": "CAF_Stroma",
+      "target": "CAF_Stroma",
+      "ligand": "COL1A1",
+      "receptor": "ITGB1",
+      "z_score": 7.69,
+      "padj": 6.9e-11
+    },
+    {
+      "source": "Myeloid_TAM",
+      "target": "Myeloid_TAM",
+      "ligand": "SPP1",
+      "receptor": "CD44",
+      "z_score": 7.1981,
+      "padj": 6.9e-11
+    },
+    {
+      "source": "Endothelial",
+      "target": "Tumor_Epithelial",
+      "ligand": "CXCL12",
+      "receptor": "CXCR4",
+      "z_score": 5.6661,
+      "padj": 3.779430883319256e-07
+    },
+    {
+      "source": "CAF_Stroma",
+      "target": "Myeloid_TAM",
+      "ligand": "COL1A1",
+      "receptor": "ITGB1",
+      "z_score": 5.5513,
+      "padj": 5.869496404787254e-07
+    }
+  ],
+  "hotspot_danb_significant_genes": 54,
+  "hotspot_n_modules": 6,
+  "spatial_permutation_null": {
+    "n_permutations": 10.0,
+    "fdr_threshold": 0.05,
+    "mean_empirical_fpr": 0.0056,
+    "max_empirical_fpr": 0.0139
+  },
+  "nhood_enrichment_max_z": 35.48
+}

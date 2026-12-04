@@ -92,3 +92,32 @@ def test_run_spatial_qc_pipeline_end_to_end(synthetic_visium_adata: ad.AnnData):
     assert "qc_provenance" in result.uns
     assert result.uns["qc_provenance"]["has_counts_layer"] is True
     assert result.uns["qc_provenance"]["retained_spots"] == result.n_obs
+
+
+def test_adaptive_mad_and_pearson_residuals(synthetic_visium_adata: ad.AnnData):
+    """Verify adaptive MAD QC mode, ambient estimation, and Pearson residuals normalization."""
+    from spatial_profiler.qc_preprocess import compare_bin_resolutions, estimate_ambient_profile
+
+    adata = synthetic_visium_adata.copy()
+    ambient = estimate_ambient_profile(adata)
+    assert ambient["available"] is True
+    assert ambient["n_out_spots"] == 20
+
+    cfg = QCConfig(
+        min_counts=50,
+        min_genes=20,
+        max_pct_mt=25.0,
+        min_cells=2,
+        qc_mode="adaptive_mad",
+        mad_k=3.0,
+        normalization_mode="pearson_residuals",
+        n_top_genes=40,
+    )
+    processed = run_spatial_qc_pipeline(adata, config=cfg)
+    assert "adaptive_mad_cutoffs" in processed.uns
+    assert "pearson_residuals" in processed.layers
+    assert "counts" in processed.layers
+
+    res_summary = compare_bin_resolutions(synthetic_visium_adata, processed)
+    assert "8um" in res_summary and "16um" in res_summary
+

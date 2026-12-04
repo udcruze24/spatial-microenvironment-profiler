@@ -1,0 +1,7 @@
+alpha_morphology,fusion_mode,n_clusters,silhouette_score,spatial_continuity,ari_vs_truth,nmi_vs_truth
+0.0,gated,12.0,0.1301,0.2176,0.2466,0.3147
+0.2,gated,10.0,0.1164,0.2496,0.2709,0.3216
+0.35,gated,11.0,0.1098,0.3487,0.1806,0.2435
+0.5,gated,10.0,0.1348,0.522,0.108,0.192
+0.7,gated,11.0,0.136,0.4943,0.0768,0.1422
+1.0,gated,9.0,0.1621,0.5276,0.0465,0.099

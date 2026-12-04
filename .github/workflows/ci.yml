@@ -32,7 +32,7 @@ jobs:
 
       - name: Run Pytest Suite with Coverage
         run: |
-          pytest --cov=src/spatial_profiler --cov-report=term-missing --cov-report=xml tests/
+          python -m pytest --cov=src/spatial_profiler --cov-report=term-missing --cov-report=xml tests/
 
       - name: Upload Coverage to Artifacts
         uses: actions/upload-artifact@v4

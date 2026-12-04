@@ -1,21 +1,62 @@
-"""Spatial Microenvironment Profiler: End-to-end spatial transcriptomics and morphology analysis toolkit."""
+"""Spatial Microenvironment Profiler: Spatial transcriptomics, histology CV, and proteomics toolkit."""
 
 from spatial_profiler.config import (
     DeconvolutionConfig,
+    HotspotConfig,
     MorphologyConfig,
     PipelineConfig,
+    ProteomicsConfig,
     QCConfig,
     SpatialStatsConfig,
     load_config,
 )
+from spatial_profiler.deconvolution_destvi import (
+    benchmark_deconvolution_concordance,
+    compositional_clr,
+    compute_spot_entropy,
+    run_destvi_deconvolution,
+    run_nnls_reference_deconvolution,
+)
+from spatial_profiler.morphology_cv import (
+    ablate_morphology_weights,
+    extract_morphology_embeddings,
+    extract_morphometry_table,
+    extract_nuclear_morphometry,
+    fuse_multimodal_graph,
+    macenko_stain_normalize,
+)
+from spatial_profiler.proteomics_spatial import (
+    align_proteomics_to_transcriptomics_niches,
+    arcsinh_transform,
+    compensate_spillover,
+    compute_cellular_neighborhoods,
+    run_proteomics_pipeline,
+    zscore_clip_markers,
+)
 from spatial_profiler.qc_preprocess import (
+    annotate_visium_probe_set,
     calculate_qc_metrics,
+    compare_bin_resolutions,
+    estimate_ambient_profile,
     filter_spatial_spots,
+    load_visium_hd_feature_slice,
     normalize_and_select_hvgs,
     run_spatial_qc_pipeline,
 )
+from spatial_profiler.r_bridge import is_rscript_available, run_r_rctd_deconvolution
+from spatial_profiler.spatial_statistics import (
+    build_spatial_neighborhood_graph,
+    compute_bivariate_moran,
+    compute_invasive_margin_gradient,
+    compute_niche_enrichment,
+    compute_ripley_statistics,
+    compute_spatial_autocorrelation,
+    compute_spatial_ligrec,
+    find_hotspot_gene_modules,
+    run_spatial_permutation_null,
+)
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "__version__",
@@ -23,10 +64,44 @@ __all__ = [
     "QCConfig",
     "MorphologyConfig",
     "DeconvolutionConfig",
+    "ProteomicsConfig",
+    "HotspotConfig",
     "SpatialStatsConfig",
     "load_config",
+    "load_visium_hd_feature_slice",
+    "annotate_visium_probe_set",
+    "estimate_ambient_profile",
+    "compare_bin_resolutions",
     "calculate_qc_metrics",
     "filter_spatial_spots",
     "normalize_and_select_hvgs",
     "run_spatial_qc_pipeline",
+    "macenko_stain_normalize",
+    "extract_nuclear_morphometry",
+    "extract_morphometry_table",
+    "extract_morphology_embeddings",
+    "fuse_multimodal_graph",
+    "ablate_morphology_weights",
+    "arcsinh_transform",
+    "compensate_spillover",
+    "zscore_clip_markers",
+    "compute_cellular_neighborhoods",
+    "run_proteomics_pipeline",
+    "align_proteomics_to_transcriptomics_niches",
+    "compositional_clr",
+    "compute_spot_entropy",
+    "run_nnls_reference_deconvolution",
+    "run_destvi_deconvolution",
+    "benchmark_deconvolution_concordance",
+    "is_rscript_available",
+    "run_r_rctd_deconvolution",
+    "build_spatial_neighborhood_graph",
+    "compute_niche_enrichment",
+    "compute_spatial_autocorrelation",
+    "compute_bivariate_moran",
+    "compute_ripley_statistics",
+    "compute_spatial_ligrec",
+    "compute_invasive_margin_gradient",
+    "find_hotspot_gene_modules",
+    "run_spatial_permutation_null",
 ]

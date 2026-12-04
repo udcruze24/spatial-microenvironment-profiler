@@ -58,7 +58,7 @@ WORKDIR /workspace
 COPY pyproject.toml /workspace/
 RUN pip install --no-cache-dir --upgrade pip setuptools wheel hatchling \
     && pip install --no-cache-dir "torch>=2.2.0" "torchvision>=0.17.0" --index-url https://download.pytorch.org/whl/cpu \
-    && pip install --no-cache-dir .
+    && pip install --no-cache-dir ".[extended]"
 
 COPY . /workspace/
 RUN chown -R bioengineer:bioengineer /workspace
@@ -66,8 +66,8 @@ RUN chown -R bioengineer:bioengineer /workspace
 USER bioengineer
 
 # Smoke test Python and R environment parity
-RUN python -c "import scanpy, squidpy, torch, pydantic; print('Python Spatial Stack: OK')" \
-    && Rscript -e "library(spacexr); library(arrow); cat('R spacexr Stack: OK\n')"
+RUN python -c "import scanpy, squidpy, torch, pydantic, skimage, h5py; print('Python Spatial Stack: OK')" \
+    && Rscript -e "library(spacexr); library(arrow); cat('R spacexr RCTD+CSIDE Stack: OK\n')"
 
 ENTRYPOINT ["spatial-profiler"]
 CMD ["--help"]

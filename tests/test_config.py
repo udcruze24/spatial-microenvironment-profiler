@@ -61,3 +61,14 @@ def test_validation_errors():
     # empty project name should fail
     with pytest.raises(ValidationError):
         PipelineConfig(project_name="   ")
+
+
+def test_extended_config_fields():
+    """Verify new adaptive QC, proteomics, Macenko, and CSIDE schema fields."""
+    cfg = PipelineConfig()
+    assert cfg.qc.qc_mode == "fixed"
+    assert cfg.qc.normalization_mode == "log1p"
+    assert cfg.morphology.extract_nuclear_morphometry is True
+    assert cfg.deconvolution.run_cside is True
+    assert cfg.proteomics.cofactor == 5.0
+    assert cfg.proteomics.n_neighborhoods == 6
